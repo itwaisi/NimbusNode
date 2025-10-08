@@ -1,10 +1,16 @@
+import os
 from sqlalchemy.orm import sessionmaker
-from util import WeatherData
+from python.src.app.util import WeatherData
 import json
 import datetime
 import schedule
 import time
-import models
+import python.src.app.models as models
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ACCU_API_KEY = os.environ["ACCU_API_KEY"]
 
 with open('config.json', 'r') as f:
     config = json.load(f)
@@ -13,7 +19,7 @@ Session = sessionmaker(bind=models.engine)
 session = Session()
 
 def weather():
-    api_key = config['api_key']
+    api_key = ACCU_API_KEY
 
     for keys in config['locations']:
         location_key = keys['location_key']
@@ -30,6 +36,9 @@ def weather():
         data = models.WeatherInfo(time_source_checked=time_source_checked, location=location, location_key=location_key, zip=zip, temp=temp, humidity=humidity, pressure=pressure)
         session.add(data)
         session.commit()
+
+        print(f'[NimbusNode] :: Added data :: {data.zip} @ {data.time_ran}')
+
         session.close()
 
 weather()
@@ -37,6 +46,9 @@ weather()
 schedule.every(1).hour.do(weather)
 
 if __name__ == "__main__":
+
+    print('[NimbusNode] :: Running...')
+
     while True:
         schedule.run_pending()
         time.sleep(1)

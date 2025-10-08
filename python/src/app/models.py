@@ -1,10 +1,16 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy import Column, String, Integer, DateTime, JSON
 from sqlalchemy.orm import sessionmaker, declarative_base
 from uuid import uuid4
 import datetime
+from dotenv import load_dotenv
 
-engine = create_engine('sqlite:///weather_data.sqlite', echo=False)
+load_dotenv()
+
+NN_DB_SQLITE_LOCATION = os.environ["NN_DB_SQLITE_LOCATION"]
+
+engine = create_engine(fr'sqlite:///{NN_DB_SQLITE_LOCATION}/weather_data.sqlite', echo=False)
 
 base = declarative_base()
 
