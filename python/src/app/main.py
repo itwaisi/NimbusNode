@@ -1,11 +1,11 @@
 import os
 from sqlalchemy.orm import sessionmaker
-from python.src.app.util import WeatherData
+from app.util import WeatherData
 import json
 import datetime
 import schedule
 import time
-import python.src.app.models as models
+import app.models as models
 from dotenv import load_dotenv
 
 load_dotenv()
